@@ -99,6 +99,19 @@ async function start(): Promise<void> {
 🔌 WebSocket: ws://localhost:${config.port}
       `);
     });
+
+    // Manejar error de puerto en uso
+    httpServer.on('error', (error: NodeJS.ErrnoException) => {
+      if (error.code === 'EADDRINUSE') {
+        console.error(`\n❌ El puerto ${config.port} ya está en uso.`);
+        console.error(`   Ejecuta este comando para liberar el puerto y reiniciar:`);
+        console.error(`   netstat -ano | findstr :${config.port}  → luego: taskkill /F /PID <PID>\n`);
+        process.exit(1);
+      } else {
+        console.error('❌ Error en el servidor HTTP:', error);
+        process.exit(1);
+      }
+    });
   } catch (error) {
     console.error('❌ Error al iniciar el servidor:', error);
     process.exit(1);

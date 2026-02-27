@@ -10,6 +10,7 @@ import { LoginPage } from './pages/auth/LoginPage';
 
 // Dashboard
 import { DashboardPage } from './pages/dashboard';
+import WeatherDashboard from './components/dashboard/weather/WeatherDashboard';
 
 // Departamentos
 import { D1PersonalPage } from './pages/d1-personal';
@@ -84,6 +85,7 @@ const App: React.FC = () => {
 
         {/* Dashboard */}
         <Route path="dashboard" element={<DashboardPage />} />
+        <Route path="monitor" element={<WeatherDashboard />} />
 
         {/* Departamentos */}
         <Route

@@ -5,6 +5,7 @@ import datosRoutes from './datos.routes.js';
 import historialRoutes from './historial.routes.js';
 import snapshotsRoutes from './snapshots.routes.js';
 import configRoutes from './config.routes.js';
+import dashboardRoutes from './dashboard.routes.js';
 
 const router = Router();
 
@@ -20,5 +21,6 @@ router.use('/datos', datosRoutes);
 router.use('/historial', historialRoutes);
 router.use('/snapshots', snapshotsRoutes);
 router.use('/config', configRoutes);
+router.use('/dashboard', dashboardRoutes);
 
 export default router;
